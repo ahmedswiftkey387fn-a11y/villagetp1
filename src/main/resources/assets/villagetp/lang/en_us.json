@@ -1,0 +1,7 @@
+{
+  "key.villagetp.teleport": "Teleport to nearest village",
+  "category.villagetp": "Village TP",
+  "message.villagetp.searching": "Searching for the nearest village...",
+  "message.villagetp.notfound": "No village found nearby!",
+  "message.villagetp.done": "Teleported to the nearest village!"
+}

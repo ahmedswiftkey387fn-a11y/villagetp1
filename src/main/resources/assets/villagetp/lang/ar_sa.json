@@ -1,0 +1,7 @@
+{
+  "key.villagetp.teleport": "الانتقال لأقرب قرية",
+  "category.villagetp": "Village TP",
+  "message.villagetp.searching": "جاري البحث عن أقرب قرية...",
+  "message.villagetp.notfound": "مفيش قرية قريبة!",
+  "message.villagetp.done": "تم الانتقال لأقرب قرية!"
+}

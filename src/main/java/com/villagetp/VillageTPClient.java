@@ -1,0 +1,32 @@
+package com.villagetp;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
+
+public class VillageTPClient implements ClientModInitializer {
+    private static KeyBinding teleportKey;
+
+    @Override
+    public void onInitializeClient() {
+        teleportKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.villagetp.teleport",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_V,
+                "category.villagetp"
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (teleportKey.wasPressed()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(VillageTP.TELEPORT_PACKET, PacketByteBufs.create());
+                }
+            }
+        });
+    }
+}

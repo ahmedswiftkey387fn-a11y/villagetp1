@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "villagetp",
+  "version": "${version}",
+  "name": "Village TP",
+  "description": "Press a key to teleport to the nearest village.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.villagetp.VillageTP"],
+    "client": ["com.villagetp.VillageTPClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
